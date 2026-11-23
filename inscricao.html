@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulário de inscrição para o dia especial de Paciente Modelo da Viviane Bohnert, em 05/12.">
+    <title>Inscrição Paciente Modelo | Viviane Bohnert</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="header privacy-header">
+        <div class="container header-container">
+            <a class="privacy-back-link" href="index.html">Voltar ao site</a>
+        </div>
+    </header>
+
+    <main class="pagina-inscricao">
+        <div class="container">
+            <p class="secao-subtitulo">PACIENTE MODELO | 05/12</p>
+            <h1>Seleção de Pacientes Modelo</h1>
+
+            <div class="inscricao-apresentacao">
+                <p>
+                    Viviane Bohnert | Harmonização Facial
+                </p>
+                <p>
+                    No dia 05 de dezembro, realizarei um dia especial de Paciente Modelo para procedimentos de harmonização facial, com condições diferenciadas.
+                </p>
+                <p><strong>Quer participar? Preencha o formulário abaixo! 🤍</strong></p>
+            </div>
+
+            <form class="formulario-inscricao" id="formulario-inscricao">
+                <fieldset>
+                    <legend>1. Nome completo *</legend>
+                    <label class="campo-sr-only" for="nome">Nome completo</label>
+                    <input type="text" id="nome" name="nome" autocomplete="name" required>
+                </fieldset>
+
+                <fieldset>
+                    <legend>2. WhatsApp com DDD *</legend>
+                    <label class="campo-sr-only" for="whatsapp">WhatsApp com DDD</label>
+                    <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(61) 99999-9999" required>
+                </fieldset>
+
+                <fieldset>
+                    <legend>3. Idade *</legend>
+                    <label class="campo-sr-only" for="idade">Idade</label>
+                    <input type="number" id="idade" name="idade" min="18" max="120" inputmode="numeric" required>
+                    <p class="campo-ajuda">Inscrições para maiores de 18 anos.</p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>4. Qual procedimento você tem interesse? *</legend>
+                    <p class="campo-ajuda">Você pode selecionar mais de uma opção.</p>
+
+                    <label class="opcao"><input type="checkbox" name="procedimentos" value="Preenchimento labial"> Preenchimento labial</label>
+                    <label class="opcao"><input type="checkbox" name="procedimentos" value="Rinomodelação"> Rinomodelação</label>
+                    <label class="opcao"><input type="checkbox" name="procedimentos" value="Perfiloplastia (nariz, lábios e queixo)"> Perfiloplastia (nariz, lábios e queixo)</label>
+                    <label class="opcao"><input type="checkbox" name="procedimentos" value="Full Face"> Full Face</label>
+                    <label class="opcao"><input type="checkbox" name="procedimentos" value="Outros preenchimentos faciais" id="outros-procedimentos"> Outros preenchimentos faciais</label>
+
+                    <div class="campo-condicional" id="campo-outros-procedimentos" hidden>
+                        <label for="outro-procedimento">Qual procedimento?</label>
+                        <input type="text" id="outro-procedimento" name="outro_procedimento">
+                    </div>
+
+                    <label class="opcao"><input type="checkbox" name="procedimentos" value="Quero uma avaliação para saber o mais indicado"> Quero uma avaliação para saber o mais indicado</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>5. Você já realizou algum procedimento de harmonização facial? *</legend>
+                    <label class="opcao"><input type="radio" name="procedimentos_anteriores" value="Sim" required> Sim</label>
+                    <label class="opcao"><input type="radio" name="procedimentos_anteriores" value="Não" required> Não</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>6. Qual sua disponibilidade no dia 05/12? *</legend>
+                    <label class="opcao"><input type="radio" name="disponibilidade" value="Manhã" required> Manhã</label>
+                    <label class="opcao"><input type="radio" name="disponibilidade" value="Tarde" required> Tarde</label>
+                    <label class="opcao"><input type="radio" name="disponibilidade" value="Manhã ou tarde" required> Manhã ou tarde</label>
+                </fieldset>
+
+                <fieldset class="autorizacao">
+                    <legend>Autorização de contato *</legend>
+                    <label class="opcao">
+                        <input type="checkbox" id="autorizacao" name="autorizacao" required>
+                        Autorizo o contato pelo WhatsApp para assuntos relacionados à minha inscrição e declaro ter lido o <a href="privacidade.html" target="_blank" rel="noopener noreferrer">Aviso de Privacidade</a>.
+                    </label>
+                </fieldset>
+
+                <p class="aviso-selecao">
+                    A inscrição não garante a seleção. As candidatas passarão por avaliação individual para definição dos procedimentos indicados. Os valores serão informados às pessoas selecionadas.
+                </p>
+
+                <button type="submit" class="botao botao-enviar">QUERO PARTICIPAR 🤍</button>
+                <p class="formulario-status" id="formulario-status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
