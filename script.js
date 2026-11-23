@@ -97,3 +97,59 @@ visualizadorImagem?.addEventListener("close", () => {
 		window.scrollTo({ top: rolagem, behavior: "instant" });
 	});
 });
+
+const formularioInscricao = document.querySelector("#formulario-inscricao");
+const checkboxOutros = document.querySelector("#outros-procedimentos");
+const campoOutros = document.querySelector("#campo-outros-procedimentos");
+const campoOutroProcedimento = document.querySelector("#outro-procedimento");
+
+checkboxOutros?.addEventListener("change", () => {
+	const selecionado = checkboxOutros.checked;
+	campoOutros.hidden = !selecionado;
+	campoOutroProcedimento.required = selecionado;
+	if (selecionado) campoOutroProcedimento.focus();
+});
+
+formularioInscricao?.addEventListener("submit", (event) => {
+	event.preventDefault();
+
+	const dados = new FormData(formularioInscricao);
+	const idade = Number(dados.get("idade"));
+	const procedimentos = dados.getAll("procedimentos");
+	const status = document.querySelector("#formulario-status");
+
+	if (idade < 18) {
+		status.textContent = "Inscrições permitidas somente para maiores de 18 anos.";
+		document.querySelector("#idade").focus();
+		return;
+	}
+
+	if (procedimentos.length === 0) {
+		status.textContent = "Selecione ao menos um procedimento de interesse.";
+		checkboxOutros?.focus();
+		return;
+	}
+
+	const procedimentosTexto = procedimentos.map((procedimento) => {
+		if (procedimento === "Outros preenchimentos faciais") {
+			return `Outros preenchimentos faciais: ${dados.get("outro_procedimento")}`;
+		}
+		return procedimento;
+	}).join("; ");
+
+	const mensagem = [
+		"Olá! Quero participar da seleção de Paciente Modelo em 05/12.",
+		"",
+		`Nome: ${dados.get("nome")}`,
+		`WhatsApp: ${dados.get("whatsapp")}`,
+		`Idade: ${idade}`,
+		`Procedimentos de interesse: ${procedimentosTexto}`,
+		`Já realizou harmonização: ${dados.get("procedimentos_anteriores")}`,
+		`Disponibilidade: ${dados.get("disponibilidade")}`,
+		"",
+		"Autorizo o contato pelo WhatsApp e li o Aviso de Privacidade."
+	].join("\n");
+
+	status.textContent = "Abrindo o WhatsApp para finalizar sua inscrição...";
+	window.location.href = `https://wa.me/5561998429960?text=${encodeURIComponent(mensagem)}`;
+});
